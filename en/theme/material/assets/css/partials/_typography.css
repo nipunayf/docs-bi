@@ -59,3 +59,53 @@
 .md-typeset {
   font-size: var(--rem);
 }
+
+/* Styled numbered lists with circled numbers */
+.md-typeset ol {
+  list-style: none;
+  counter-reset: item;
+  padding-left: 0;
+}
+
+.md-typeset ol > li {
+  counter-increment: item;
+  position: relative;
+  padding-left: 1.5em;
+  margin-bottom: 0.3em;
+}
+
+.md-typeset ol > li::before {
+  content: counter(item);
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 1.4em;
+  height: 1.4em;
+  border-radius: 50%;
+  background-color: #e0e0e0;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 0.75em;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+/* Nested ordered lists */
+.md-typeset ol ol {
+  margin-top: 0.5em;
+  padding-left: 0;
+}
+
+.md-typeset ol ol > li {
+  padding-left: 1.5em;
+}
+
+.md-typeset ol ol > li::before {
+  width: 1.3em;
+  height: 1.3em;
+  font-size: 0.7em;
+  background-color: #d0d0d0;
+}
