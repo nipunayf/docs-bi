@@ -33,38 +33,40 @@ copyright: "WSO2 Integrator: BI - Documentation"
 theme:
   name: material
   custom_dir: theme/material
-  logo: images/logo.svg
-  favicon: images/bi-logo.svg
+  font: false
+  toc: false
   features:
+    - navigation.indexes
+    - navigation.path
+    - navigation.top
+    - navigation.footer
+    - navigation.instant.progress
     - content.code.copy
     - content.action.edit
     - content.action.view
-    - navigation.path
-    - navigation.top
-  #highlightjs: true
-  feature:
-    tabs: true
+    - content.tabs.link
+    - search.suggest
+    - search.share
   language: 'en'
   palette:
-    # Palette toggle for automatic mode
-    - media: "(prefers-color-scheme)"
-      toggle:
-        icon: material/brightness-auto
-        name: Switch to dark mode
-
     # Palette toggle for light mode
     - media: "(prefers-color-scheme: light)"
-      scheme: default
+      scheme: default 
       toggle:
-        icon: material/brightness-7
-        name: Switch to system preference
+        icon: assets/libs/oxygen-ui-icons/1.7.3/crescent-bright-16.svg
+        name: Switch to dark mode
 
     # Palette toggle for dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
       toggle:
-        icon: material/brightness-4
+        icon: assets/libs/oxygen-ui-icons/1.7.3/sun-16.svg
         name: Switch to light mode
+  icon:
+    logo: logo
+  logo: images/logo.svg
+  logo_light: images/logo.svg
+  favicon: images/bi-logo.svg
 
 # Strict Mode
 strict: false # Set to true to break the build if there are warnings
@@ -182,16 +184,12 @@ nav:
 # Markdown extensions configuration
 markdown_extensions:
   - markdown.extensions.admonition
-  - markdown.extensions.codehilite:
-      linenums: true
-      use_pygments: false
   - markdown.extensions.def_list
   - markdown.extensions.footnotes
-  - markdown.extensions.meta
+  - admonition
   - markdown.extensions.toc:
       permalink: true
-  - markdown_include.include:
-      base_path: docs
+      toc_depth: 3
   - pymdownx.arithmatex
   - pymdownx.betterem:
       smart_enable: all
@@ -226,29 +224,23 @@ plugins:
 
 # Extra configuration
 extra_css:
-  # You can select a different theme for syntax highlighting by simply
-  # selecting a different css file below from the available list.
-  - assets/lib/highlightjs/styles/vs.min.css
-  # Make sure to activate only one palette at a time.
-  # If all the palettes are commented out, the default material theme palette will take over
-  - assets/css/blue-palette-alt1.css
-  # - assets/css/blue-palette-alt2.css
-  # - assets/css/blue-palette.css
-  # - assets/css/green-palette.css
-  # - assets/css/orange-palette.css
-  - assets/css/mitheme.css
-  - assets/css/custom.css
-  - assets/lib/json-formatter/json-formatter.css
-  - assets/css/config-catalog.css
-  - assets/lib/fontawesome-free-6.3.0-web/css/all.min.css
-#  - assets/css/redoc.css
+  - assets/libs/fontawesome-free-6.4.2-web/css/all.min.css
+  - assets/css/theme.css
+  - assets/css/admonition.css
+  - https://cdnjs.cloudflare.com/ajax/libs/octicons/8.5.0/build.css
+
 extra_javascript:
-  - assets/lib/highlightjs/highlight.min.js
-  - assets/lib/json-formatter/json-formatter.umd.js
-  - assets/js/mitheme.js
-  # - assets/lib/backtotop/js/util.js
-  # - assets/lib/backtotop/js/main.js
+  - assets/js/theme.js
+
 extra:
+  material:
+    jinja2content: true
+  generator: false
+  product: bi
+  product_name: "WSO2 Integrator: BI"
+  versions:
+    list: []
+    all: []
   social:
     - type: github
       link: https://github.com/wso2
@@ -256,6 +248,29 @@ extra:
       link: https://twitter.com/wso2
     - type: linkedin
       link: https://www.linkedin.com/company/wso2
-  # site_version: Uncomment to specify a version
-  base_path: https://wso2.github.io/docs-bi
-  # base_path: http://localhost:8000
+  base_path: http://localhost:8000
+  homepage: http://localhost:8000/
+  is_version: 'Latest'
+  nav_icons:
+    Home:
+      icon: octicons/home-16
+      level: 1
+    Get started:
+      icon: octicons/rocket-16
+      level: 1
+    References:
+      icon: octicons/link-external-16
+      level: 1
+
+  expanded_navs:
+    - title: Get started
+      options:
+        - verticle-line
+    - title: Integration Guides
+      options:
+        - divider
+        - verticle-line
+    - title: Developer Guides
+      options:
+        - divider
+        - verticle-line
