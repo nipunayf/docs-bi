@@ -892,3 +892,13 @@
 .md-nav__item--active.md-nav__item--nested > .md-nav__toggle {
     opacity: 0;
 }
+
+/* Hide scrollbar appearance during initial page load to prevent flash */
+.md-sidebar--primary:not(.nav-ready) .md-sidebar__scrollwrap {
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+.md-sidebar--primary:not(.nav-ready) .md-sidebar__scrollwrap::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Opera */
+}

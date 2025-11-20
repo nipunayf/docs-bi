@@ -112,7 +112,17 @@ function expandNavigationParents() {
           top: targetScrollTop,
           behavior: 'smooth'
         });
+
+        // Show scrollbar after scrolling is complete
+        setTimeout(() => {
+          sidebar.classList.add('nav-ready');
+        }, 400);
       }
+    }, 300);
+  } else {
+    // No active link, just show scrollbar after a short delay
+    setTimeout(() => {
+      sidebar.classList.add('nav-ready');
     }, 300);
   }
 }

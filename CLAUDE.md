@@ -287,4 +287,82 @@ The theme uses Jinja2 template inheritance. To modify specific pages:
 3. Ensure images have `max-width: 100%` for responsive scaling
 4. Test both portrait and landscape orientations
 
+### Navigation Expansion and Scrolling
+**Issue**: Parent navigation categories collapse when viewing nested pages, or visual "flash" during page load
+**Solution**:
+
+#### Key Implementation Insights
+
+**File Locations:**
+- **Active JavaScript file**: `docs/assets/js/theme.js` (configured in `mkdocs.yml` as `extra_javascript`)
+- **Custom CSS**: `theme/material/assets/css/theme.css`
+- **Note**: There may be duplicate files in `theme/material/assets/js/` that are NOT served
+
+**Navigation Architecture:**
+- Material for MkDocs uses CSS checkbox-based navigation expansion
+- Checkboxes with class `md-nav__toggle` control visibility of nested navigation items
+- Configuration-based expansion via `expanded_navs` in `mkdocs.yml` (lines 378-390)
+- Template logic in `theme/material/partials/nav-item.html` handles rendering
+
+**Dual Approach to Navigation Expansion:**
+1. **Configuration-based** (lines 40-47 in theme.js):
+   - Automatically expands sections listed in `mkdocs.yml` under `expanded_navs`
+   - Queries `.md-nav__item--active.md-nav__item--nested` and checks their checkboxes
+
+2. **Active page parent expansion** (lines 49-92 in theme.js):
+   - Traverses up DOM tree from active link using `closest('.md-nav__item--nested')`
+   - Sets `checkbox.checked = true` and `aria-expanded = 'true'` for all parent items
+
+**Preventing Visual Flash:**
+- Remove setTimeout delays from expansion logic (run immediately on DOMContentLoaded)
+- Add CSS to force active parent items to stay expanded:
+  ```css
+  .md-nav__item--active.md-nav__item--nested > .md-nav__toggle ~ .md-nav {
+      display: block !important;
+      max-height: none !important;
+  }
+  ```
+- Hide scrollbar appearance (not scroll functionality) during initial load:
+  ```css
+  .md-sidebar--primary:not(.nav-ready) .md-sidebar__scrollwrap {
+      scrollbar-width: none; /* Firefox */
+      -ms-overflow-style: none; /* IE/Edge */
+  }
+  .md-sidebar--primary:not(.nav-ready) .md-sidebar__scrollwrap::-webkit-scrollbar {
+      display: none; /* Chrome/Safari */
+  }
+  ```
+- Add `nav-ready` class after positioning completes to show scrollbar
+
+**Active Link Selection:**
+- **Critical**: Multiple `.md-nav__link--active` elements exist (hidden mobile nav + visible sidebar)
+- Must filter for visible link: `style.display !== 'none' && link.offsetHeight > 0`
+- Select from `.md-sidebar--primary` to avoid mobile navigation
+
+**Centering Active Link:**
+- Scroll container is `.md-sidebar__scrollwrap`, NOT the document
+- Calculate position using `getBoundingClientRect()` relative to scroll container
+- Formula: `targetScroll = currentScroll + linkTopRelative - (containerHeight/2) + (linkHeight/2)`
+- Use 300ms delay to let Material finish its positioning before scrolling
+- **Constraint**: Links near top/bottom can't be perfectly centered (limited by scroll bounds)
+
+**Timing Considerations:**
+- Material for MkDocs initializes navigation after DOMContentLoaded
+- Use `location$` observable for instant navigation (Material's router)
+- Delays needed: 300ms for scroll (to avoid Material interference), 400ms for showing scrollbar
+
+**Testing with Chrome MCP:**
+```javascript
+// Verify link is centered
+const scrollWrap = document.querySelector('.md-sidebar--primary .md-sidebar__scrollwrap');
+const activeLink = Array.from(scrollWrap.querySelectorAll('.md-nav__link--active'))
+  .find(link => link.offsetHeight > 0);
+const linkRect = activeLink.getBoundingClientRect();
+const scrollWrapRect = scrollWrap.getBoundingClientRect();
+const distanceFromCenter = Math.abs(
+  (linkRect.top + linkRect.height/2) - (scrollWrapRect.top + scrollWrapRect.height/2)
+);
+console.log('Distance from center:', distanceFromCenter, 'px');
+```
+
 This repository focuses on providing comprehensive documentation for WSO2 Integrator: BI with a user-friendly, searchable interface and custom theming that aligns with WSO2's brand guidelines.
