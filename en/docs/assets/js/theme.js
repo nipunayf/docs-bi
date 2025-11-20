@@ -1,12 +1,12 @@
-/*!
- * Copyright (c) 2024, WSO2 LLC. (http://www.wso2.com) All Rights Reserved.
+/**
+ * Copyright (c) 2023-2025, WSO2 LLC. (https://www.wso2.com).
  *
  * WSO2 LLC. licenses this file to you under the Apache License,
  * Version 2.0 (the "License"); you may not use this file except
  * in compliance with the License.
  * You may obtain a copy of the License at
  *
- * http://www.apache.org/licenses/LICENSE-2.0
+ *     http://www.apache.org/licenses/LICENSE-2.0
  *
  * Unless required by applicable law or agreed to in writing,
  * software distributed under the License is distributed on an
@@ -16,326 +16,125 @@
  * under the License.
  */
 
-/*
-* Handle opening external links in a new tab
-*/
-/* 
- * Initialize highlightjs 
- */
-hljs.initHighlightingOnLoad();
-(function() {
-    if(document.querySelector('.tab-selector')){
-        document.querySelector('.tab-selector').addEventListener('click', function(e) {
-            // Show hide tab content next to the clicked tab
-            var tabContentToShow = e.target.nextElementSibling;
-            if(tabContentToShow.style.display === 'none') {
-                tabContentToShow.style.display = 'block';
-            } else {
-                tabContentToShow.style.display = 'none';
-            }
-        });
+// Function to expand navigation parent categories
+function expandNavigationParents() {
+  const activeNavItems =
+    document.querySelectorAll('.md-nav__list > .md-nav__item.md-nav__item--active.md-nav__item--nested');
+
+  // Add a class to content tabs that has multiple child elements rather than a code block
+  document.querySelectorAll('.tabbed-content').forEach(tabbedContent => {
+    const tabbedBlocks = Array.from(tabbedContent.querySelectorAll('.tabbed-block'));
+
+    // Check if each .tabbed-block has more than 1 child or if its immediate child is not .highlight
+    const shouldAddClass = tabbedBlocks.some(tabbedBlock =>
+      tabbedBlock.children.length > 1 || !tabbedBlock.firstElementChild.classList.contains('highlight')
+    );
+
+    if (shouldAddClass) {
+      tabbedContent.classList.add('tab_with_no_code');
     }
-})();
+  });
 
-(function() {
-    var links = document.links;
-    for (var i = 0, linksLength = links.length; i < linksLength; i++) {
-        if (links[i].hostname != window.location.hostname) {
-            links[i].target = "_blank";
-            links[i].setAttribute("rel", "noopener noreferrer");
-            links[i].className += " externalLink";
-        } else {
-            links[i].className += " localLink";
-        }
-    }
-    var jsonTreeInputs = document.getElementsByClassName('jsonTreeInput');
-    if(jsonTreeInputs && jsonTreeInputs.length > 0){
-        for( var i=0; i < jsonTreeInputs.length; i++){
-            try {
-                var jsonTreeInput = jsonTreeInputs[i];
-                var jsonTreeOutput = jsonTreeInput.previousElementSibling;
-                var level = jsonTreeInput.getAttribute('data-level');
-                var levelInteger = level ? parseInt(level) : 1;
-                var formatter = new JSONFormatter(JSON.parse(jsonTreeInput.innerHTML), levelInteger, { hoverPreviewEnabled: false });
-                jsonTreeOutput.innerHTML = '';
-                jsonTreeOutput.appendChild(formatter.render());
-                jsonTreeInput.style.display = 'none';
-            } catch (e) {
-                console.error(e);
-            } 
-        }
-        
-    }
-    
-})();
+  // Toggle active state of nested nav items
+  if (activeNavItems) {
+    activeNavItems.forEach((item) => {
+      const checkbox = item.querySelector('input[type="checkbox"].md-nav__toggle.md-toggle');
 
-/*
- * Initialize custom dropdown component
-
-var dropdowns = document.getElementsByClassName('md-tabs__dropdown-link');
-var dropdownItems = document.getElementsByClassName('mb-tabs__dropdown-item');
-
-function indexInParent(node) {
-    var children = node.parentNode.childNodes;
-    var num = 0;
-    for (var i=0; i < children.length; i++) {
-         if (children[i]==node) return num;
-         if (children[i].nodeType==1) num++;
-    }
-    return -1;
-}
-
-for (var i = 0; i < dropdowns.length; i++) {
-    var el = dropdowns[i];
-    var openClass = 'open';
-
-    el.onclick = function () {
-        if (this.parentElement.classList) {
-            this.parentElement.classList.toggle(openClass);
-        } else {
-            var classes = this.parentElement.className.split(' ');
-            var existingIndex = classes.indexOf(openClass);
-
-            if (existingIndex >= 0)
-                classes.splice(existingIndex, 1);
-            else
-                classes.push(openClass);
-
-            this.parentElement.className = classes.join(' ');
-        }
-    };
-};
-
-/* 
- * Reading versions
-
-var pageHeader = document.getElementById('page-header');
-var docSetLang = (pageHeader && pageHeader.getAttribute('data-lang')) || 'en';
-
-(window.location.pathname.split('/')[1] !== docSetLang) ? 
-    docSetLang = '' :
-    docSetLang = docSetLang + '/';
-
-var docSetUrl = window.location.origin + '/' + docSetLang;
-var request = new XMLHttpRequest();
-
-request.open('GET', docSetUrl +
-             'versions/assets/versions.json', true);
-
-request.onload = function() {
-  if (request.status >= 200 && request.status < 400) {
-
-      var data = JSON.parse(request.responseText);
-      var dropdown =  document.getElementById('version-select-dropdown');
-      var checkVersionsPage = document.getElementById('current-version-stable');
-      
-      /* 
-       * Appending versions to the version selector dropdown 
-
-      if (dropdown){
-          data.list.sort().forEach(function(key, index){
-              var versionData = data.all[key];
-              
-              if(versionData) {
-                  var liElem = document.createElement('li');
-                  var docLinkType = data.all[key].doc.split(':')[0];
-                  var target = '_self';
-                  var url = data.all[key].doc;
-
-                  if ((docLinkType == 'https') || (docLinkType == 'http')) {
-                      target = '_blank'
-                  }
-                  else {
-                      url = docSetUrl + url;
-                  }
-
-                  liElem.className = 'md-tabs__item mb-tabs__dropdown';
-                  liElem.innerHTML =  '<a href="' + url + '" target="' + 
-                      target + '">' + key + '</a>';
-
-                  dropdown.insertBefore(liElem, dropdown.firstChild);
-              }
-          });
-
-          document.getElementById('show-all-versions-link')
-              .setAttribute('href', docSetUrl + 'versions');
+      if (checkbox) {
+        checkbox.checked = true;
       }
-      
-      /* 
-       * Appending versions to the version tables in versions page
-
-      if (checkVersionsPage){
-          var previousVersions = [];
-
-          Object.keys(data.all).forEach(function(key, index){
-              if ((key !== data.current) && (key !== data['pre-release'])) {
-                  var docLinkType = data.all[key].doc.split(':')[0];
-                  var target = '_self';
-
-                  if ((docLinkType == 'https') || (docLinkType == 'http')) {
-                      target = '_blank'
-                  }
-
-                  previousVersions.push('<tr>' +
-                    '<th>' + key + '</th>' +
-                        '<td>' +
-                            '<a href="' + data.all[key].doc + '" target="' + 
-                                target + '">Documentation</a>' +
-                        '</td>' +
-                        '<td>' +
-                            '<a href="' + data.all[key].notes + '" target="' + 
-                                target + '">Release Notes</a>' +
-                        '</td>' +
-                    '</tr>');
-              }
-          });
-
-          // Past releases update
-          document.getElementById('previous-versions').innerHTML = 
-                  previousVersions.join(' ');
-
-          // Current released version update
-          document.getElementById('current-version-number').innerHTML = 
-                  data.current;
-          document.getElementById('current-version-documentation-link')
-                  .setAttribute('href', docSetUrl + data.all[data.current].doc);
-          document.getElementById('current-version-release-notes-link')
-                  .setAttribute('href', docSetUrl + data.all[data.current].notes);
-        
-          // Pre-release version update
-          document.getElementById('pre-release-version-documentation-link')
-              .setAttribute('href', docSetUrl + 'next/');
-      }
-      
-  } else {
-      console.error("We reached our target server, but it returned an error");
-  }
-};
-
-request.onerror = function() {
-    console.error("There was a connection error of some sort");
-};
-
-request.send();
-
- */
-
-/*
- * Handle TOC toggle
- */
-var tocBtn = document.querySelector('.md-sidebar.md-sidebar--secondary #tocToggleBtn');
-var tocClass = document.getElementsByTagName('main')[0];
-
-if (tocBtn) {
-    tocBtn.onclick = function () {
-        event.preventDefault();
-        tocClass.classList.toggle('hide-toc');
-        if (tocBtn.innerHTML === "keyboard_arrow_right") {
-            tocBtn.innerHTML = "keyboard_arrow_left";
-        } else {
-            tocBtn.innerHTML = "keyboard_arrow_right";
-        }
-    };
-}
-
-/*
- * TOC position highlight on scroll
- */
-var observeeList = document.querySelectorAll(".md-sidebar__inner > .md-nav--secondary .md-nav__link");
-var listElems = document.querySelectorAll(".md-sidebar__inner > .md-nav--secondary > ul li");
-var config = { attributes: true, childList: true, subtree: true };
-
-var callback = function(mutationsList, observer) {
-    for(var mutation of mutationsList) {
-        if (mutation.type == 'attributes') {
-            mutation.target.parentNode.setAttribute(mutation.attributeName,
-                mutation.target.getAttribute(mutation.attributeName));
-            scrollerPosition(mutation);
-        }
-    }
-};
-
-var observer = new MutationObserver(callback);
-
-if (listElems.length > 0) {
-    listElems[0].classList.add('active');
-}
-
-for (var i = 0; i < observeeList.length; i++) {
-    var el = observeeList[i];
-
-    observer.observe(el, config);
-
-    el.onclick = function(e) {
-        listElems.forEach(function(elm) {
-            if (elm.classList) {
-                elm.classList.remove('active');
-            }
-        });
-
-        e.target.parentNode.classList.add('active');
-    }
-}
-
-function scrollerPosition(mutation) {
-    var blurList = document.querySelectorAll(".md-sidebar__inner > .md-nav--secondary > ul li > .md-nav__link[data-md-state='blur']");
-
-    listElems.forEach(function(el) {
-        if (el.classList) {
-            el.classList.remove('active');
-        }
     });
+  }
 
-    if (blurList.length > 0) {
-        if (mutation.target.getAttribute('data-md-state') === 'blur') {
-            if (mutation.target.parentNode.querySelector('ul li')) {
-                mutation.target.parentNode.querySelector('ul li').classList.add('active');
-            } else {
-                setActive(mutation.target.parentNode);
-            }
+  // Find and expand all parent categories of the currently active page
+  // Select the visible active link in the primary sidebar (not the hidden one)
+  const sidebar = document.querySelector('.md-sidebar--primary');
+  const activeLinks = sidebar ? sidebar.querySelectorAll('.md-nav__link--active') : [];
+  const activeLink = Array.from(activeLinks).find(link => {
+    const style = window.getComputedStyle(link);
+    return style.display !== 'none' && link.offsetHeight > 0;
+  });
+
+  if (activeLink) {
+    // Traverse up the DOM tree to find all parent nav items
+    let currentElement = activeLink.closest('.md-nav__item');
+
+    while (currentElement) {
+      // Find the parent nav item (if it exists)
+      const parentNav = currentElement.closest('.md-nav');
+      if (parentNav) {
+        const parentNavItem = parentNav.closest('.md-nav__item--nested');
+
+        if (parentNavItem) {
+          // Find and check the checkbox to expand this parent
+          const parentCheckbox = parentNavItem.querySelector(':scope > input[type="checkbox"].md-nav__toggle.md-toggle');
+
+          if (parentCheckbox) {
+            parentCheckbox.checked = true;
+          }
+
+          // Also update aria-expanded attribute on the nested nav element
+          const nestedNav = parentNavItem.querySelector(':scope > .md-nav');
+          if (nestedNav) {
+            nestedNav.setAttribute('aria-expanded', 'true');
+          }
+
+          // Move up to the next parent
+          currentElement = parentNavItem;
         } else {
-            mutation.target.parentNode.classList.add('active');
+          // No more parents
+          break;
         }
-    } else {
-        if (listElems.length > 0) {
-            listElems[0].classList.add('active');
-        }
+      } else {
+        // No more parents
+        break;
+      }
     }
+
+    // Scroll the active link into view, centered in the sidebar viewport
+    // Wait for Material's positioning to complete before scrolling
+    setTimeout(() => {
+      const scrollWrap = sidebar.querySelector('.md-sidebar__scrollwrap');
+      if (scrollWrap) {
+        // Calculate the position to scroll to center the active link
+        const linkRect = activeLink.getBoundingClientRect();
+        const scrollWrapRect = scrollWrap.getBoundingClientRect();
+        const linkTopRelativeToScrollWrap = linkRect.top - scrollWrapRect.top;
+        const scrollWrapHeight = scrollWrap.clientHeight;
+        const linkHeight = linkRect.height;
+
+        // Calculate scroll position to center the link
+        const currentScroll = scrollWrap.scrollTop;
+        const targetScrollTop = currentScroll + linkTopRelativeToScrollWrap - (scrollWrapHeight / 2) + (linkHeight / 2);
+
+        // Smooth scroll to the target position
+        scrollWrap.scrollTo({
+          top: targetScrollTop,
+          behavior: 'smooth'
+        });
+      }
+    }, 300);
+  }
 }
 
-function setActive(parentNode, i) {
-    i = i || 0;
-    if (i === 5) {
-        return;
-    }
-    if (parentNode.nextElementSibling) {
-        parentNode.nextElementSibling.classList.add('active');
-        return;
-    }
-    setActive(parentNode.parentNode.parentNode.parentNode, ++i);
+// Run on initial page load
+document.addEventListener('DOMContentLoaded', expandNavigationParents);
+
+// Handle Material for MkDocs instant loading navigation
+if (typeof location$ !== "undefined") {
+  location$.subscribe(expandNavigationParents);
 }
 
-
-/*
- * Handle edit icon on scroll
- */
-var editIcon = document.getElementById('editIcon');
-
-window.addEventListener('scroll', function() {
-    var scrollPosition = window.scrollY || document.documentElement.scrollTop;
-    if (scrollPosition >= 90) {
-        editIcon.classList.add('active');
-    } else {
-        editIcon.classList.remove('active');
+// Set last vsited valid page in session storage
+window.addEventListener("DOMContentLoaded", function () {
+  fetch(window.location.href, {
+    method: "GET",
+    headers: {
+      "Content-Type": "application/json",
+    },
+  }).then((response) => {
+    if (response.status !== 404) {
+      sessionStorage.setItem("lastValidPage", window.location.href);
     }
-});
-
-/*
- * Fixes the issue related to clicking on anchors and landing somewhere below it
- */
-
-window.addEventListener("hashchange", function () {
-
-    window.scrollTo(window.scrollX, window.scrollY - 90, 'smooth');
-
+  });
 });

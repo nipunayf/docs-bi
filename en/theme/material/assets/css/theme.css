@@ -880,3 +880,15 @@
         width: 16px;
     }
 }
+
+/* Keep parent navigation items expanded for active pages */
+.md-nav__item--active.md-nav__item--nested > .md-nav__toggle:not(:checked) ~ .md-nav,
+.md-nav__item--active.md-nav__item--nested > .md-nav__toggle ~ .md-nav {
+    display: block !important;
+    max-height: none !important;
+}
+
+/* Ensure checkboxes for active parent items remain checked */
+.md-nav__item--active.md-nav__item--nested > .md-nav__toggle {
+    opacity: 0;
+}

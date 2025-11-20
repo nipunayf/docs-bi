@@ -16,32 +16,91 @@
  * under the License.
  */
 
-const activeNavItems =
-  document.querySelectorAll('.md-nav__list > .md-nav__item.md-nav__item--active.md-nav__item--nested');
+// Function to expand navigation parent categories
+function expandNavigationParents() {
+  // Use setTimeout with delay to ensure Material's navigation updates complete first
+  setTimeout(() => {
+    const activeNavItems =
+      document.querySelectorAll('.md-nav__list > .md-nav__item.md-nav__item--active.md-nav__item--nested');
 
-// Add a class to content tabs that has multiple child elements rather than a code block
-document.querySelectorAll('.tabbed-content').forEach(tabbedContent => {
-  const tabbedBlocks = Array.from(tabbedContent.querySelectorAll('.tabbed-block'));
-  
-  // Check if each .tabbed-block has more than 1 child or if its immediate child is not .highlight
-  const shouldAddClass = tabbedBlocks.some(tabbedBlock => 
-    tabbedBlock.children.length > 1 || !tabbedBlock.firstElementChild.classList.contains('highlight')
-  );
+    // Add a class to content tabs that has multiple child elements rather than a code block
+    document.querySelectorAll('.tabbed-content').forEach(tabbedContent => {
+      const tabbedBlocks = Array.from(tabbedContent.querySelectorAll('.tabbed-block'));
 
-  if (shouldAddClass) {
-    tabbedContent.classList.add('tab_with_no_code');
-  }
-});
+      // Check if each .tabbed-block has more than 1 child or if its immediate child is not .highlight
+      const shouldAddClass = tabbedBlocks.some(tabbedBlock =>
+        tabbedBlock.children.length > 1 || !tabbedBlock.firstElementChild.classList.contains('highlight')
+      );
 
-// Toggle active state of nested nav items
-if (activeNavItems) {
-  activeNavItems.forEach((item) => {
-    const checkbox = item.querySelector('input[type="checkbox"].md-nav__toggle.md-toggle');
-    
-    if (checkbox) {
-      checkbox.checked = true;
+      if (shouldAddClass) {
+        tabbedContent.classList.add('tab_with_no_code');
+      }
+    });
+
+    // Toggle active state of nested nav items
+    if (activeNavItems) {
+      activeNavItems.forEach((item) => {
+        const checkbox = item.querySelector('input[type="checkbox"].md-nav__toggle.md-toggle');
+
+        if (checkbox) {
+          checkbox.checked = true;
+        }
+      });
     }
-  });
+
+    // Find and expand all parent categories of the currently active page
+    const activeLink = document.querySelector('.md-nav__link--active');
+    if (activeLink) {
+      console.log('Found active link:', activeLink.textContent.trim());
+      // Traverse up the DOM tree to find all parent nav items
+      let currentElement = activeLink.closest('.md-nav__item');
+
+      while (currentElement) {
+        // Find the parent nav item (if it exists)
+        const parentNav = currentElement.closest('.md-nav');
+        if (parentNav) {
+          const parentNavItem = parentNav.closest('.md-nav__item--nested');
+
+          if (parentNavItem) {
+            // Find and check the checkbox to expand this parent
+            const parentCheckbox = parentNavItem.querySelector(':scope > input[type="checkbox"].md-nav__toggle.md-toggle');
+
+            if (parentCheckbox) {
+              const label = parentNavItem.querySelector('label.md-nav__link');
+              console.log('Checking checkbox for:', label ? label.textContent.trim() : 'unknown', 'ID:', parentCheckbox.id);
+              parentCheckbox.checked = true;
+              console.log('Checkbox checked:', parentCheckbox.checked);
+            }
+
+            // Also update aria-expanded attribute on the nested nav element
+            const nestedNav = parentNavItem.querySelector(':scope > .md-nav');
+            if (nestedNav) {
+              nestedNav.setAttribute('aria-expanded', 'true');
+            }
+
+            // Move up to the next parent
+            currentElement = parentNavItem;
+          } else {
+            // No more parents
+            break;
+          }
+        } else {
+          // No more parents
+          break;
+        }
+      }
+    } else {
+      console.log('No active link found');
+    }
+  }, 100);
+}
+
+// Run on initial page load
+document.addEventListener('DOMContentLoaded', expandNavigationParents);
+
+// Handle Material for MkDocs instant loading navigation
+if (typeof location$ !== "undefined") {
+  location$.subscribe(expandNavigationParents);
 }
 
 // Set last vsited valid page in session storage

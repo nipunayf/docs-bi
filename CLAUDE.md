@@ -190,10 +190,44 @@ Key CSS classes and their purposes:
 - **`.md-home-gradient`**: Animated background gradient blob effect
 - **Responsive breakpoints**: Tablet (≤1024px) and mobile (≤76.1875em) with stacked layouts
 
+#### Home Page Template Customization Strategy
+The home page uses a sophisticated template override approach:
+- **Block-level customization**: Overrides specific Jinja2 blocks rather than entire templates
+- **Selective hiding**: Disables navigation sidebar only on home page via `site_nav` block override
+- **Container restructuring**: Replaces standard container with custom full-width layout
+- **Asset integration**: Properly references CSS and image assets using MkDocs URL handling
+- **Template inheritance**: Extends base template to maintain Material Design functionality
+
 #### Template Changes
 - **Home page template**: `theme/material/templates/home-page.html` for custom landing page
 - **Layout variants**: Use existing templates in `theme/material/templates/` for different page layouts
 - **Base template**: Avoid editing `base.html` directly as it's auto-generated
+
+#### Header Component Architecture
+The header component (`theme/material/partials/header.html`) contains:
+- **Logo button**: `md-header__button md-logo` with site branding and optional site title
+- **Navigation elements**: Search, theme toggle, language selection
+- **Community links**: Social and community integration buttons
+- **Source control**: Repository links and version information
+
+#### Header Customization Insights
+The header supports complex branding layouts within the logo container:
+- **Logo button flexbox**: Uses `display: flex` with `align-items: center` for horizontal alignment
+- **Multi-element branding**: Logo and text can be combined within `md-header__button md-logo`
+- **Site title styling**: Custom class `md-header__site-title` for additional branding text
+- **Responsive behavior**: Title text hidden on mobile (≤76.1875em) to save space
+- **Layout principles**:
+  - Logo image: `flex-shrink: 0` to maintain size
+  - Site title: `margin-left: 0.5rem` for spacing from logo
+  - Font weight: 400 (normal) for subtle, non-dominant appearance
+
+#### Header CSS Styling System
+The header uses a modular CSS approach with separate partial files:
+- **Main header styles**: Located in `theme/material/assets/css/partials/_header.css`
+- **Class hierarchy**: Uses Material Design naming conventions with `md-header__` prefix
+- **Component-based styling**: Each header element has dedicated CSS classes
+- **Responsive breakpoints**: Mobile-first approach with tablet and desktop adjustments
+- **Color theming**: Integrates with Material Design color system through CSS variables
 
 #### Component Modifications
 - **Header component**: `theme/material/partials/header.html` for site header
