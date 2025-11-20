@@ -19,7 +19,7 @@
 :root,
 [data-md-color-scheme=default] {
   --md-header-box-shadow: none;
-  --md-header-min-height: 62px;
+  --md-header-min-height: 51px;
   --md-header-link-font-size: .7rem;
   --md-header-link-font-weight: 400;
   --md-header-link-opacity: 1;
@@ -51,7 +51,7 @@
 .md-header .md-tabs {
     position: relative;
     overflow: visible;
-    height: 48px;
+    height: 39px;
     z-index: 1;
 }
 
@@ -89,7 +89,7 @@
   .md-header .md-tabs {
       position: relative;
       overflow: visible;
-      height: 53px;
+      height: 43px;
   }
 }
 
@@ -106,7 +106,7 @@
 
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
-  height: 1.4rem;
+  height: 1.15rem;
   padding: .1rem 0;
   flex-shrink: 0;
 }
@@ -114,7 +114,7 @@
 .md-header__site-title {
   margin-left: 0.5rem;
   font-weight: 400;
-  font-size: 1.05rem;
+  font-size: 0.86rem;
   white-space: nowrap;
 }
 
