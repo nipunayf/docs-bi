@@ -118,8 +118,26 @@
   white-space: nowrap;
 }
 
+.md-header__page-title {
+  margin-left: 0.5rem;
+  font-weight: 500;
+  font-size: 0.86rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  color: var(--md-default-fg-color);
+}
+
+/* When scrolled */
+.md-header--scrolled .md-header__page-title {
+  opacity: 1;
+  visibility: visible;
+}
+
 @media screen and (max-width: 76.1875em) {
-  .md-header__site-title {
+  .md-header__site-title,
+  .md-header__page-title {
     display: none;
   }
 }

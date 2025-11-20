@@ -148,3 +148,33 @@ window.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+// Header scroll behavior - show page title and hide site title on scroll
+function handleHeaderScroll() {
+  const header = document.querySelector('[data-md-component="header"]');
+  const scrollThreshold = 50; // Pixels to scroll before triggering the change
+
+  if (!header) return;
+
+  function updateHeader() {
+    if (window.scrollY > scrollThreshold) {
+      header.classList.add('md-header--scrolled');
+    } else {
+      header.classList.remove('md-header--scrolled');
+    }
+  }
+
+  // Initial check
+  updateHeader();
+
+  // Listen to scroll events
+  window.addEventListener('scroll', updateHeader, { passive: true });
+}
+
+// Run on initial page load
+document.addEventListener('DOMContentLoaded', handleHeaderScroll);
+
+// Handle Material for MkDocs instant loading navigation
+if (typeof location$ !== "undefined") {
+  location$.subscribe(handleHeaderScroll);
+}

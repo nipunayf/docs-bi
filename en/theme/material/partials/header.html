@@ -28,6 +28,7 @@
       {% include "partials/logo.html" %}
       <span class="md-header__site-title">Integrator: BI Documentation</span>
     </a>
+    <span class="md-header__page-title">{{ page.title }}</span>
     <label class="md-header__button md-icon" for="__drawer">
       {% set icon = config.theme.icon.menu or "material/menu" %}
       {% include ".icons/" ~ icon ~ ".svg" %}
