@@ -843,8 +843,7 @@
         max-width: 900px;
     }
 
-    [data-md-toggle=search]:checked~.md-header .md-tabs,
-    [data-md-toggle=search]:checked~.md-header .md-header__version-select-dropdown {
+    [data-md-toggle=search]:checked~.md-header .md-tabs {
         transition: opacity .25s;
         opacity: 0;
     }

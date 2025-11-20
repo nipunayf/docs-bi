@@ -34,10 +34,32 @@
     max-width: 100%;
     top: -500px;
     position: absolute;
+    animation: blob-anim 20s infinite ease-in-out;
 }
+
+@keyframes blob-anim {
+    0% {
+        filter: blur(75px) hue-rotate(0deg);
+        transform: scale(1);
+    }
+
+    50% {
+        filter: blur(100px) hue-rotate(30deg);
+        transform: scale(1.1);
+    }
+
+    100% {
+        filter: blur(75px) hue-rotate(0deg);
+        transform: scale(1);
+    }
+}
+
+
 
 .md-home-search-container {
     margin: 0 auto 10px;
+    position: relative;
+    /* Ensure container is relative for absolute positioning of logo */
 }
 
 .md-home-search-input-label {
@@ -76,6 +98,14 @@
     margin: 0 0 20px 0;
     -webkit-column-break-inside: avoid;
     -moz-column-break-inside: avoid;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 8px;
+    /* Ensure rounded corners for shadow */
+}
+
+.md-column-grid-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
 .md-column-grid-item-header-container {
@@ -151,6 +181,24 @@
 
 .md-search-result__icon {
     margin: 0.5rem 0.9rem;
+}
+
+.description-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    /* Align to top */
+    margin-bottom: 30px;
+}
+
+.home-bg-logo {
+    width: 400px;
+    max-width: 100%;
+    height: auto;
+    float: right;
+    margin-top: -100px;
+    /* Pull it up significantly */
+    margin-right: -50px;
 }
 
 [dir=ltr] .md-search__inner {
@@ -253,13 +301,13 @@
 }
 
 @media screen and (min-width: 76.25em) {
-    [data-md-toggle=search]:checked~.md-header .md-tabs,
-    [data-md-toggle=search]:checked~.md-header .md-header__version-select-dropdown {
+
+    [data-md-toggle=search]:checked~.md-header .md-tabs {
         opacity: 1 !important;
     }
 
-    [dir=ltr] .md-sidebar--secondary:not([hidden])~.md-content > .md-content__inner,
-    [dir=rtl] .md-sidebar--primary:not([hidden])~.md-content > .md-content__inner {
+    [dir=ltr] .md-sidebar--secondary:not([hidden])~.md-content>.md-content__inner,
+    [dir=rtl] .md-sidebar--primary:not([hidden])~.md-content>.md-content__inner {
         max-width: 1200px !important;
     }
 }

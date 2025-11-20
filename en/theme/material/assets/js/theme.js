@@ -16,28 +16,8 @@
  * under the License.
  */
 
-const dropdown = document.querySelector('.md-header__version-select-dropdown');
 const activeNavItems =
   document.querySelectorAll('.md-nav__list > .md-nav__item.md-nav__item--active.md-nav__item--nested');
-
-if (dropdown) {
-  // Add a click event listener to the document
-  document.addEventListener('click', function(event) {
-    // Check if the click event target is outside of the dropdown
-    if (!dropdown.contains(event.target)) {
-      dropdown.classList.remove('open'); // Hide the dropdown
-    }
-  });
-
-  // Add a click event listener to the dropdown link
-  const dropdownLink = dropdown.querySelector('.dropdown-link');
-
-  dropdownLink.addEventListener('click', function(event) {
-    event.preventDefault();
-    event.stopPropagation(); // Prevent the event from propagating to the document
-    dropdown.classList.toggle('open'); // Toggle the "open" class
-  });
-}
 
 // Add a class to content tabs that has multiple child elements rather than a code block
 document.querySelectorAll('.tabbed-content').forEach(tabbedContent => {

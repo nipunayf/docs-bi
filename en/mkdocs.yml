@@ -249,7 +249,120 @@ extra:
     - type: linkedin
       link: https://www.linkedin.com/company/wso2
   base_path: http://localhost:8000
-  homepage: http://localhost:8000/
+  home_page_cards:
+    - section:
+        - title: Get Started
+          icon: octicons/rocket-16
+          icon_color: icon-color-1
+          list_items:
+            - title: Quick Start Guide
+              url: Get started|Quick Start Guide
+            - title: "Install WSO2 Integrator: BI"
+              url: "Get started|Install WSO2 Integrator: BI"
+            - title: Develop Integration as API
+              url: Get started|Develop Integrations|Develop Integration as API
+            - title: Develop Automation
+              url: Get started|Develop Integrations|Develop Automation
+            - title: Develop File Integration
+              url: Get started|Develop Integrations|Develop File Integration
+            - title: Develop Event Integration
+              url: Get started|Develop Integrations|Develop Event Integration
+            - title: Develop AI Agent
+              url: Get started|Develop Integrations|Develop AI Agent
+        - title: Developer Guides
+          icon: octicons/tools-16
+          icon_color: icon-color-3
+          list_items:
+            - title: Design the Integrations
+              url: Developer Guides|Design the Integrations
+            - title: Data Mapping
+              url: Developer Guides|Data Mapping
+            - title: Testing
+              url: Developer Guides|Testing
+            - title: Debugging & Troubleshooting
+              url: Developer Guides|Debugging & Troubleshooting|Overview
+            - title: Protocols and Connectors
+              url: Developer Guides|Protocols and Connectors|Overview of Connectors
+            - title: Integration Tools
+              url: Developer Guides|Tools|Integration Tools|Health Tool
+            - title: Migration Tools
+              url: Developer Guides|Tools|Migration Tools|Mulesoft Migration Tool
+            - title: Other Tools
+              url: Developer Guides|Tools|Other Tools|Scan Tool
+    - section:
+        - title: AI
+          icon: octicons/cpu-16
+          icon_color: icon-color-4
+          list_items:
+            - title: AI Agents and other Gen AI Integrations
+              url: Integration Guides|AI Agents and Other Gen AI Integrations|Agents
+            - title: AI for Integration
+              url: Developer Guides|AI For Integration|Build an HTTP Service With BI Copilot 
+        - title: Integration Guides
+          icon: octicons/book-16
+          icon_color: icon-color-4
+          list_items:
+            - title: AI Agents and other Gen AI Integrations
+              url: Integration Guides|AI Agents and Other Gen AI Integrations|Agents
+            - title: Integration as API
+              url: Integration Guides|Integration As API|Service Orchestration
+            - title: File Integration
+              url: Integration Guides|File Integration|File Integration With Directory Service
+        - title: Deploy
+          icon: octicons/gear-16
+          icon_color: icon-color-1
+          list_items:
+            - title: Overview
+              url: Deploy|Overview
+            - title: Deploy to Devant
+              url: Deploy|Deploy to Devant
+            - title: Containerized Deployment
+              url: Deploy|Containerized Deployment|Overview
+            - title: VM-based Deployment
+              url: Deploy|VM-based Deployment|Overview
+            - title: Managing Configurations
+              url: Deploy|Managing configurations
+            - title: Capacity Planning
+              url: Deploy|Capacity Planning|Overview
+            - title: Deployment Best Practices
+              url: Deploy|Deployment Best Practices|Overview
+    - section:
+        - title: Observability and Monitoring
+          icon: octicons/graph-16
+          icon_color: icon-color-2
+          list_items:
+            - title: Overview
+              url: Observability and Monitoring|Overview
+            - title: "Monitoring with WSO2 Integrator: ICP"
+              url: "Observability and Monitoring|Monitoring with WSO2 Integrator: ICP"
+            - title: Observability with Devant
+              url: Observability and Monitoring|Observability with Devant
+            - title: Supported Observability Tools and Platforms
+              url: Observability and Monitoring|Supported Observability Tools and Platforms|Overview
+        - title: References
+          icon: octicons/link-external-16
+          icon_color: icon-color-2
+          list_items:
+            - title: Enterprise Integration Patterns
+              url: References|Enterprise Integrations Patterns
+            - title: System requirements
+              url: References|System Requirements
+            - title: AI Usage and Data Handling Guidelines
+              url: References|AI Usage & Data Handling Guidelines
+            - title: Connector Development Guidelines
+              url: References|Connector Development Guidelines
+        - title: Community & Support
+          icon: octicons/question-16
+          icon_color: icon-color-2
+          list_items:
+            - title: GitHub
+              url: https://github.com/wso2/product-ballerina-integrator/issues
+            - title: Discord
+              url: https://discord.com/invite/wso2
+            - title: Enterprise Support
+              url: https://wso2.com/subscription/
+            - title: Release Note
+              url: Release Notes|Release Note
   is_version: 'Latest'
   nav_icons:
     Home:
