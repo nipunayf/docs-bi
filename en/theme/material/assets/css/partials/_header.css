@@ -99,10 +99,29 @@
 }
 
 /* Logo */
-.md-header__button.md-logo img, 
+.md-header__button.md-logo {
+  display: flex;
+  align-items: center;
+}
+
+.md-header__button.md-logo img,
 .md-header__button.md-logo svg {
   height: 1.4rem;
   padding: .1rem 0;
+  flex-shrink: 0;
+}
+
+.md-header__site-title {
+  margin-left: 0.5rem;
+  font-weight: 400;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 76.1875em) {
+  .md-header__site-title {
+    display: none;
+  }
 }
 
 /* Theme Toggle */
