@@ -41,17 +41,21 @@
 
     <div class="md-home-search-container">
       <span class="md-home-gradient"></span>
-      <h1 class="md-home-search-input-label">How can we help?</h1>
+      <div class="home-content-wrapper">
+        <div class="home-content-left">
+          <h1 class="md-home-search-input-label">How can we help?</h1>
 
-      {% include "partials/search.html" %}
+          {% include "partials/search.html" %}
 
-      <p class="md-home-search-input-description">
-        Welcome to {{ config.extra.product_name }} documentation!
-        {{ config.site_description }}
-      </p>
+          <div class="description-content">
+            <b>WSO2 Integrator: BI</b> is a low-code integration solution built on <a href="https://ballerina.io">Ballerina</a>, enabling fast and efficient integration development with minimal coding. The <a href="https://marketplace.visualstudio.com/items?itemName=WSO2.ballerina-integrator">WSO2 Integrator: BI</a> extension for Visual Studio Code (VS Code) provides a familiar, AI-assisted environment that streamlines tasks and enhances accuracy, accelerating digital transformation efforts.
+          </div>
+        </div>
+        <div class="home-content-right">
+          <img src="{{ 'assets/bi.webp' | url }}" alt="WSO2 Integrator: BI" class="home-bg-logo">
+        </div>
+      </div>
     </div>
-
-    {{ page.content }}
 
     <div class="md-home-sections md-column-grid">
       {% for columns in config.extra.home_page_cards %}
