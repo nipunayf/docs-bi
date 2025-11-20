@@ -82,8 +82,8 @@
   width: 1.4em;
   height: 1.4em;
   border-radius: 50%;
-  background-color: #e0e0e0;
-  color: #333;
+  background-color: rgba(0, 0, 0, 0.08);
+  color: var(--md-default-fg-color);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -91,6 +91,11 @@
   font-size: 0.75em;
   flex-shrink: 0;
   line-height: 1;
+}
+
+/* Dark theme colors for list numbers */
+[data-md-color-scheme=slate] .md-typeset ol > li::before {
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Nested ordered lists */
@@ -107,5 +112,9 @@
   width: 1.3em;
   height: 1.3em;
   font-size: 0.7em;
-  background-color: #d0d0d0;
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-md-color-scheme=slate] .md-typeset ol ol > li::before {
+  background-color: rgba(255, 255, 255, 0.06);
 }
